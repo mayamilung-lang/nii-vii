@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>vaa lii noulaii 💕</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= ENVELOPE SCREEN ================= -->
+<div id="envelopeScreen">
+    <div class="envelope" onclick="openEnvelope()">
+        💌
+        <p>Click to open</p>
+    </div>
+</div>
+
+<!-- ================= LETTER SCREEN ================= -->
+<div id="letterScreen" style="display:none;">
+    <div class="letter">
+        <h2>nii vii 💕</h2>
+        <p>
+            I didn’t want to say in a normal way since thats old fashioned.
+            I wanted to create something meaningful just for you.
+        </p>
+        <p>
+            So before I ask anything…
+            just know this comes from my heart.
+        </p>
+        <button onclick="startMain()">Continue 💗</button>
+    </div>
+</div>
+
+<!-- ================= MAIN CARD ================= -->
+<div class="card" id="mainCard" style="display:none;">
+
+    <video class="sticker" id="sticker" autoplay loop muted>
+        <source src="main.mp4" type="video/mp4">
+    </video>
+
+    <h2 id="question">can we meet this summer break? 😊</h2>
+    <p id="subtext">I promise good food, good talks, and zero awkward silence.</p>
+
+    <div id="buttons">
+        <button class="yes" onclick="startYes()">Yes 💗</button>
+        <button class="no" onclick="startNo()">No 😶</button>
+    </div>
+
+</div>
+
+<!-- ================= CELEBRATION ================= -->
+<div id="celebration">
+    <h1>🎆</h1>
+    <h2>Thank you 💕</h2>
+    <p>This might be the beginning of something beautiful and we can have/create so many beautiful moments together just the two of us.</p>
+</div>
+
+<!-- ================= AUDIO ================= -->
+<audio id="happySong" loop>
+    <source src="happy.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sadSong" loop>
+    <source src="sad.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ================= ENVELOPE FUNCTIONS ================= */
+
+function openEnvelope(){
+    document.getElementById("envelopeScreen").style.display="none";
+    document.getElementById("letterScreen").style.display="flex";
+
+    for(let i=0;i<15;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerText="💖";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.bottom="0px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+function startMain(){
+    document.getElementById("letterScreen").style.display="none";
+    document.getElementById("mainCard").style.display="block";
+}
+
+/* ================= MUSIC ================= */
+
+function playHappy(){
+    document.getElementById("sadSong").pause();
+    document.getElementById("happySong").currentTime=0;
+    document.getElementById("happySong").play();
+}
+
+function playSad(){
+    document.getElementById("happySong").pause();
+    document.getElementById("sadSong").currentTime=0;
+    document.getElementById("sadSong").play();
+}
+
+/* ================= YES TREE ================= */
+
+const yesTree = {
+start:{ q:"You said yes… are you serious? 😳",
+s:"Because I need a second to process this properly..you do realised that its just gonna be the two of us under one roof for the whole week.",
+options:[
+{text:"Yes I’m serious 😌",next:"energy"},
+{text:"Maybe 😏",next:"energy"}]},
+
+energy:{ q:"Are you calm & thoughtful… or chaotic fun?",
+s:"Be honest with me.",
+options:[
+{text:"Calm 🌙",next:"calm"},
+{text:"Chaotic 😆",next:"chaotic"}]},
+
+calm:{ q:"Calm energy?",
+s:"So you enjoy deep conversations?",
+options:[{text:"Yes",next:"date"}]},
+
+chaotic:{ q:"Chaotic energy?",
+s:"So I should expect random laughter?",
+options:[{text:"Obviously",next:"date"}]},
+
+date:{ q:"First sleepover in dimapur?",
+s:"yes or no?",
+options:[
+{text:"yes ",next:"yes"},
+{text:"no ",next:"no"}]},
+
+coffee:{ q:"yes it is.",
+s:"So I will pretend that I’m not nervous?",
+options:[{text:"You’ll be nervous 😏",next:"compliment"}]},
+
+sunset:{ q:"no choice?",
+s:"That’s dangerously sad.",
+options:[{text:"Maybe 😌",next:"compliment"}]},
+
+compliment:{ q:"Can I say something?",
+s:"I genuinely love you very much.",
+options:[{text:"Why? 😅",next:"future"}]},
+
+future:{ q:"If we did spend the night together ahem…",
+s:"Are we pretending we weren’t nervous?",
+options:[{text:"Definitely 😂",next:"serious"}]},
+
+serious:{ q:"Real question.",
+s:"Are you ready for something real?",
+options:[{text:"Maybe",next:"final"}]},
+
+final:{ q:"Then let me say this.",
+s:"Thank you for saying yes. I’ll make it worth it.",
+options:[]}
+};
+
+/* ================= NO TREE ================= */
+
+const noTree = {
+start:{ q:"You said no…",
+s:"Okay. Can I understand why?",
+options:[
+{text:"Too soon 😅",next:"soon"},
+{text:"Not sure 🤷",next:"unsure"}]},
+
+soon:{ q:"Too soon?",
+s:"So it’s timing?",
+options:[
+{text:"Yes timing",next:"timing"},
+{text:"Maybe",next:"unsure"}]},
+
+unsure:{ q:"Not sure?",
+s:"Is it me or the situation?",
+options:[
+{text:"Situation",next:"timing"},
+{text:"Still unsure",next:"respect"}]},
+
+timing:{ q:"If I asked later?",
+s:"Would it change?",
+options:[
+{text:"Maybe",next:"hope"},
+{text:"Probably not",next:"respect"}]},
+
+hope:{ q:"So there’s hope?",
+s:"That’s enough for me.",
+options:[{text:"Maybe 😌",next:"patience"}]},
+
+patience:{ q:"I can be patient.",
+s:"Good things take time.",
+options:[{text:"Fair",next:"honest"}]},
+
+honest:{ q:"I just wanted to ask honestly.",
+s:"I’d rather try than regret.",
+options:[{text:"I respect that",next:"soft"}]},
+
+respect:{ q:"I understand.",
+s:"Not every timing works.",
+options:[{text:"Okay",next:"soft"}]},
+
+soft:{ q:"One last thing.",
+s:"No matter the answer, you’re still special.",
+options:[]}
+};
+
+/* ================= ENGINE ================= */
+
+let currentNode;
+
+function startYes(){
+    playHappy();
+    currentNode="start";
+    showNode(yesTree);
+}
+
+function startNo(){
+    playSad();
+    currentNode="start";
+    showNode(noTree);
+}
+
+function showNode(tree){
+    let node=tree[currentNode];
+    let buttonsDiv=document.getElementById("buttons");
+
+    document.getElementById("question").innerText=node.q;
+    document.getElementById("subtext").innerText=node.s;
+
+    buttonsDiv.innerHTML="";
+
+    node.options.forEach(option=>{
+        let btn=document.createElement("button");
+        btn.className="yes";
+        btn.innerText=option.text;
+        btn.onclick=function(){
+            currentNode=option.next;
+            showNode(tree);
+        };
+        buttonsDiv.appendChild(btn);
+    });
+
+    if(node.options.length===0){
+        buttonsDiv.innerHTML="<button class='yes' onclick='celebrate()'>End 🎆</button>";
+    }
+}
+
+/* ================= CELEBRATION ================= */
+
+function celebrate(){
+    fadeOutMusic();
+    let celebration=document.getElementById("celebration");
+    celebration.style.display="flex";
+
+    for(let i=0;i<30;i++){
+        let fw=document.createElement("div");
+        fw.className="firework";
+        fw.style.top=Math.random()*100+"%";
+        fw.style.left=Math.random()*100+"%";
+        fw.style.backgroundColor=randomColor();
+        celebration.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+
+    document.getElementById("mainCard").style.display="none";
+}
+
+function randomColor(){
+    const colors=["#ffcc00","#ff6699","#66ffcc","#ffffff","#ff4444"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function fadeOutMusic(){
+    let happy=document.getElementById("happySong");
+    let sad=document.getElementById("sadSong");
+    let audio = happy.paused ? sad : happy;
+
+    let fade=setInterval(function(){
+        if(audio.volume>0.05){
+            audio.volume-=0.05;
+        } else {
+            audio.pause();
+            clearInterval(fade);
+        }
+    },100);
+}
+
+</script>
+
+</body>
+</html>
